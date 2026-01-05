@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Exam in Progress";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Assessment: @ViewBag.CourseName</h4>
+            <span class="badge bg-warning text-dark fs-5">Time Left: 14:59</span>
+        </div>
+        <div class="card-body">
+            <form asp-action="SubmitExam" method="post">
+                <div class="mb-4">
+                    <h5 class="fw-bold">1. What is the primary goal of the Software Development Life Cycle (SDLC)?</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q1" id="q1a">
+                        <label class="form-check-label" for="q1a">To write code as fast as possible</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q1" id="q1b">
+                        <label class="form-check-label" for="q1b">To produce high-quality software that meets customer expectations</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q1" id="q1c">
+                        <label class="form-check-label" for="q1c">To increase the cost of development</label>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold">2. Which HTTP method is used to submit data to a server?</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q2" id="q2a">
+                        <label class="form-check-label" for="q2a">GET</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q2" id="q2b">
+                        <label class="form-check-label" for="q2b">POST</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="q2" id="q2c">
+                        <label class="form-check-label" for="q2c">DELETE</label>
+                    </div>
+                </div>
+
+                <hr />
+                <button type="submit" class="btn btn-success btn-lg w-100">Submit Answers</button>
+            </form>
+        </div>
+    </div>
+</div>

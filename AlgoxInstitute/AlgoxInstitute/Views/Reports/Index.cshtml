@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Analytics Dashboard";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 fw-bold">Performance Insights</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Students</h5>
+                    <p class="card-text display-4">128</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Course Completions</h5>
+                    <p class="card-text display-4">42</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Avg. Quiz Score</h5>
+                    <p class="card-text display-4">76%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Recent Student Activity</h5>
+        </div>
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Status</th>
+                    <th>Last Active</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>John Doe</td>
+                    <td>Software Engineering</td>
+                    <td><span class="badge bg-success">Passed</span></td>
+                    <td>2 mins ago</td>
+                </tr>
+                <tr>
+                    <td>Jane Smith</td>
+                    <td>Cybersecurity</td>
+                    <td><span class="badge bg-warning text-dark">In Progress</span></td>
+                    <td>1 hour ago</td>
+                </tr>
+                <tr>
+                    <td>Michael Brown</td>
+                    <td>Web Development</td>
+                    <td><span class="badge bg-danger">Failed</span></td>
+                    <td>Yesterday</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

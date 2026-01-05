@@ -1,0 +1,133 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section id="banner" style="background: linear-gradient(to right, #4e54c8, #8f94fb); color: white; padding: 100px 0;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="fw-bold display-4">Empowering Education for All</h1>
+                <p class="lead mt-3">Track, Learn, Succeed.</p>
+                <p class="mb-4">Supporting Inclusive and Quality Education (SDG 4) for every student, everywhere.</p>
+
+                <a asp-controller="Courses" asp-action="Index" class="btn btn-light btn-lg text-primary fw-bold px-5" style="border-radius:30px;">
+                    Get Started
+                </a>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="~/images/banner.png" class="img-fluid" style="max-height: 400px;" alt="Education Banner">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="py-5">
+    <div class="container text-center">
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <img src="~/images/mission1.png" class="mx-auto d-block mb-3" style="width: 80px;" alt="Icon">
+                    <h5 class="fw-bold">Monitor Progress</h5>
+                    <p class="text-muted">Track student performance with real-time analysis and insights.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <img src="~/images/mission2.png" class="mx-auto d-block mb-3" style="width: 80px;" alt="Icon">
+                    <h5 class="fw-bold">Manage Assessments</h5>
+                    <p class="text-muted">Create quizzes and grade tests efficiently to test knowledge.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <img src="~/images/mission3.png" class="mx-auto d-block mb-3" style="width: 80px;" alt="Icon">
+                    <h5 class="fw-bold">Equal Learning</h5>
+                    <p class="text-muted">Ensure inclusive education opportunities for all learners.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="py-5" style="background-color: #f8f9fa;">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-5">Key Features for Effective Learning</h2>
+
+        <div class="row text-center g-4">
+
+            <div class="col-md-3 col-sm-6">
+                <a asp-controller="Dashboard" asp-action="Index" class="text-decoration-none text-dark">
+                    <div class="card h-100 shadow-sm hover-card p-4">
+                        <img src="~/images/service1.png" class="mx-auto d-block mb-3" style="width: 60px;" alt="Dashboard">
+                        <h5 class="fw-bold">Student Dashboard</h5>
+                        <p class="small text-muted">View grades & attendance.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a asp-controller="Courses" asp-action="Index" class="text-decoration-none text-dark">
+                    <div class="card h-100 shadow-sm hover-card p-4">
+                        <img src="~/images/service2.png" class="mx-auto d-block mb-3" style="width: 60px;" alt="Courses">
+                        <h5 class="fw-bold">Online Courses</h5>
+                        <p class="small text-muted">Access learning resources.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a asp-controller="Quizzes" asp-action="Index" class="text-decoration-none text-dark">
+                    <div class="card h-100 shadow-sm hover-card p-4">
+                        <img src="~/images/service3.png" class="mx-auto d-block mb-3" style="width: 60px;" alt="Quizzes">
+                        <h5 class="fw-bold">Quizzes & Exams</h5>
+                        <p class="small text-muted">Conduct assessments.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a asp-controller="Reports" asp-action="Index" class="text-decoration-none text-dark">
+                    <div class="card h-100 shadow-sm hover-card p-4">
+                        <img src="~/images/service3.png" class="mx-auto d-block mb-3" style="width: 60px;" alt="Reports">
+                        <h5 class="fw-bold">Reports & Insights</h5>
+                        <p class="small text-muted">Analyze performance.</p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="about" class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center mb-4 mb-md-0">
+                <img src="~/images/Aboutus.jpg" alt="About Education" class="img-fluid rounded shadow" style="border-radius: 20px;">
+            </div>
+            <div class="col-md-6">
+                <h2 class="fw-bold mb-3">About Our Platform</h2>
+                <p class="lead text-muted">
+                    Our mission is to bridge the gap in education by providing high-quality, accessible resources to everyone.
+                </p>
+                <p>
+                    We leverage technology to bring inclusive learning environments to schools and institutions with limited resources.
+                </p>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="contact" class="btn btn-outline-primary mt-3">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+            cursor: pointer;
+            border-color: #0d6efd;
+        }
+</style>

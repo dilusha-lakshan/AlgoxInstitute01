@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Exam Submitted";
+}
+
+<div class="container mt-5 text-center">
+    <div class="card p-5 shadow border-0" style="max-width: 600px; margin: 0 auto;">
+        <div class="mb-3">
+            <span style="font-size: 80px;">✅</span>
+        </div>
+        <h2 class="text-success fw-bold">Assessment Submitted!</h2>
+        <p class="lead text-muted mt-3">
+            Your answers have been recorded successfully. Your instructor will review them shortly.
+        </p>
+
+        <div class="d-grid gap-2 mt-4">
+            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-lg">Return to Dashboard</a>
+            <a asp-controller="Quizzes" asp-action="Index" class="btn btn-outline-secondary">Take Another Quiz</a>
+        </div>
+    </div>
+</div>

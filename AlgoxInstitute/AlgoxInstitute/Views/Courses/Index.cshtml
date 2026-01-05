@@ -1,0 +1,77 @@
+﻿@model IEnumerable<AlgoxInstitute.Models.Course>
+
+@{
+    ViewData["Title"] = "All Courses";
+}
+
+<section id="courses" class="py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold" style="color: #2c3e50;">Explore Our Courses</h1>
+            <p class="text-muted">Quality education accessible to everyone, everywhere.</p>
+
+            @if (User.IsInRole("Teacher") || User.IsInRole("Admin"))
+            {
+                <a asp-action="Create" class="btn btn-primary mt-3 shadow-sm">+ Create New Course</a>
+            }
+        </div>
+
+        <div class="row g-4">
+            @if (!Model.Any())
+            {
+                <div class="col-12 text-center">
+                    <div class="alert alert-info">No courses available yet. Login as a Teacher to add one!</div>
+                </div>
+            }
+
+            @foreach (var item in Model)
+            {
+                // --- IMAGE SELECTION LOGIC ---
+                string imgPath = "~/images/course-default.png"; // Default
+
+                if (item.Title.Contains("Software")) { imgPath = "~/images/course-software.png"; }
+                else if (item.Title.Contains("Web")) { imgPath = "~/images/course-web.png"; }
+                else if (item.Title.Contains("Cybersecurity")) { imgPath = "~/images/course-security.png"; }
+                else if (item.Title.Contains("Data")) { imgPath = "~/images/course-data.png"; }
+                // -----------------------------
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="card h-100 shadow-sm border-0 course-card-hover">
+
+                        <img src="@Url.Content(imgPath)" class="card-img-top" style="height: 180px; object-fit: cover;" alt="@item.Title">
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold text-dark" style="font-size: 1.1rem;">@item.Title</h5>
+                            <p class="card-text text-muted small flex-grow-1">@item.Description</p>
+
+                            <div class="mt-3">
+                                @if (User.IsInRole("Student"))
+                                {
+                                    <form asp-action="Enroll" asp-route-id="@item.Id" method="post">
+                                        <button type="submit" class="btn btn-primary w-100 btn-sm fw-bold">Enroll Now</button>
+                                    </form>
+                                }
+                                else if (User.IsInRole("Teacher") || User.IsInRole("Admin"))
+                                {
+                                    <button class="btn btn-outline-secondary w-100 btn-sm" disabled>Teacher View</button>
+                                }
+                                else
+                                {
+                                    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary w-100 btn-sm">Login to Enroll</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .course-card-hover:hover {
+        transform: translateY(-5px);
+        transition: transform 0.3s ease;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+</style>

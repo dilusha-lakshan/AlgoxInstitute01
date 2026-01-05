@@ -1,0 +1,69 @@
+﻿@model IEnumerable<AlgoxInstitute.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "My Dashboard";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">My Learning Dashboard</h1>
+        <a asp-controller="Courses" asp-action="Index" class="btn btn-outline-primary">+ Enroll in New Course</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center p-5">
+            <h4>You haven't enrolled in any courses yet.</h4>
+            <p>Go to the Courses page to start learning!</p>
+            <a asp-controller="Courses" asp-action="Index" class="btn btn-primary mt-3">Browse Courses</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100 border-0">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <h5 class="card-title fw-bold">@item.Course.Title</h5>
+                                <span class="badge bg-info text-dark">Enrolled</span>
+                            </div>
+
+                            <p class="text-muted mt-2">@item.Course.Description</p>
+
+                            <h6 class="mt-4">Course Progress: @item.Progress%</h6>
+                            <div class="progress mb-3" style="height: 20px;">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                                     role="progressbar"
+                                     style="width: @item.Progress%;"
+                                     aria-valuenow="@item.Progress"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100">
+                                    @item.Progress%
+                                </div>
+                            </div>
+
+                            @if (item.Progress < 100)
+                            {
+                                <form asp-action="MarkProgress" method="post">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" class="btn btn-primary btn-sm w-100">
+                                        Mark Next Module Complete (+25%)
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button class="btn btn-success btn-sm w-100 disabled">
+                                    Course Completed! 🎓
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
